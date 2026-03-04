@@ -1,0 +1,250 @@
+swagger: '2.0'
+info:
+  title: LinkedIn Posting API
+  description: Custom Connector for posting to LinkedIn via API
+  version: '1.0'
+host: api.linkedin.com
+basePath: /v2
+schemes:
+  - https
+consumes:
+  - application/json
+produces:
+  - application/json
+paths:
+  /userinfo:
+    get:
+      summary: Get User Info
+      description: Retrieve user profile information including person ID
+      operationId: GetUserInfo
+      parameters: []
+      responses:
+        '200':
+          description: Success
+          schema:
+            type: object
+            properties:
+              sub:
+                type: string
+                description: User ID (Person ID)
+                x-ms-summary: Person ID
+              name:
+                type: string
+                description: Full name
+                x-ms-summary: Name
+              email:
+                type: string
+                description: Email address
+                x-ms-summary: Email
+              given_name:
+                type: string
+                description: First name
+                x-ms-summary: First Name
+              family_name:
+                type: string
+                description: Last name
+                x-ms-summary: Last Name
+              picture:
+                type: string
+                description: Profile picture URL
+                x-ms-summary: Picture
+        default:
+          description: Error
+          schema:
+            type: object
+  /ugcPosts:
+    post:
+      summary: Create LinkedIn Post
+      description: Post content to LinkedIn. Provide the complete JSON body for the post.
+      operationId: CreatePost
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - name: Content-Type
+          in: header
+          required: true
+          type: string
+          default: application/json
+          x-ms-visibility: internal
+        - name: X-Restli-Protocol-Version
+          in: header
+          required: true
+          type: string
+          default: 2.0.0
+          x-ms-visibility: internal
+        - name: body
+          in: body
+          required: true
+          schema:
+            type: object
+            x-ms-visibility: important
+            description: LinkedIn post JSON body
+            example:
+              author: urn:li:person:YOUR_PERSON_ID
+              lifecycleState: PUBLISHED
+              specificContent:
+                com.linkedin.ugc.ShareContent:
+                  shareCommentary:
+                    text: Your post text here
+                  shareMediaCategory: NONE
+              visibility:
+                com.linkedin.ugc.MemberNetworkVisibility: PUBLIC
+      responses:
+        '201':
+          description: Post created successfully
+          schema:
+            type: object
+            properties:
+              id:
+                type: string
+                description: The URN of the created post
+                x-ms-summary: Post ID
+        default:
+          description: Error
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+                description: Error message
+              status:
+                type: integer
+                description: HTTP status code
+      x-ms-visibility: important
+  /ugcPosts/simple:
+    post:
+      summary: Create LinkedIn Post (Simple)
+      description: >-
+        Post to LinkedIn with simple input fields - ideal for non-technical
+        users. Supports text posts and link sharing with preview cards.
+      operationId: CreatePostSimple
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - name: Content-Type
+          in: header
+          required: true
+          type: string
+          default: application/json
+          x-ms-visibility: internal
+        - name: X-Restli-Protocol-Version
+          in: header
+          required: true
+          type: string
+          default: 2.0.0
+          x-ms-visibility: internal
+        - name: personId
+          in: query
+          required: true
+          type: string
+          description: Your Person ID (the "sub" value from Get User Info, e.g., abc123xyz)
+          x-ms-summary: Person ID
+        - name: postText
+          in: query
+          required: true
+          type: string
+          description: >-
+            The text content of your LinkedIn post. URLs in text are
+            automatically clickable (e.g., "Check this out:
+            https://example.com"). For link preview cards, use Article URL
+            below.
+          x-ms-summary: Post Text
+        - name: articleUrl
+          in: query
+          required: false
+          type: string
+          description: >-
+            Optional: URL to share with a preview card (image, title,
+            description). Leave empty for text-only posts. Example:
+            https://example.com/my-article
+          x-ms-summary: Article URL (optional)
+          x-ms-visibility: advanced
+        - name: articleTitle
+          in: query
+          required: false
+          type: string
+          description: >-
+            Optional: Title for the article preview card. Only used if Article
+            URL is provided. Example: "The Future of AI in Business"
+          x-ms-summary: Article Title (optional)
+          x-ms-visibility: advanced
+        - name: articleDescription
+          in: query
+          required: false
+          type: string
+          description: >-
+            Optional: Description for the article preview card. Only used if
+            Article URL is provided.
+          x-ms-summary: Article Description (optional)
+          x-ms-visibility: advanced
+        - name: thumbnailUrl
+          in: query
+          required: false
+          type: string
+          description: >-
+            Optional: URL des Vorschaubildes für den Post. Beispiel:
+            https://beispiel.de/images/bild.png
+          x-ms-summary: Thumbnail URL (optional)
+          x-ms-visibility: advanced
+        - name: visibility
+          in: query
+          required: false
+          type: string
+          default: PUBLIC
+          enum:
+            - PUBLIC
+            - CONNECTIONS
+          description: Who can see this post
+          x-ms-summary: Visibility
+        - name: lifecycleState
+          in: query
+          required: false
+          type: string
+          default: PUBLISHED
+          enum:
+            - PUBLISHED
+            - DRAFT
+          description: Post state
+          x-ms-summary: Lifecycle State
+          x-ms-visibility: advanced
+      responses:
+        '201':
+          description: Post created successfully
+          schema:
+            type: object
+            properties:
+              id:
+                type: string
+                description: The URN of the created post
+                x-ms-summary: Post ID
+        default:
+          description: Error
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+                description: Error message
+              status:
+                type: integer
+                description: HTTP status code
+      x-ms-visibility: important
+definitions: {}
+parameters: {}
+responses: {}
+securityDefinitions:
+  oauth2-auth:
+    type: oauth2
+    flow: accessCode
+    authorizationUrl: https://www.linkedin.com/oauth/v2/authorization
+    tokenUrl: https://www.linkedin.com/oauth/v2/accessToken
+    scopes:
+      openid profile w_member_social: openid profile w_member_social
+security:
+  - oauth2-auth:
+      - openid profile w_member_social
+tags: []
