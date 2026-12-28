@@ -27,6 +27,9 @@ Dieser Custom Connector ermöglicht das Erstellen von LinkedIn Posts direkt aus 
 1. ZIP aus dem `solution/` Ordner herunterladen
 2. In Power Apps unter **Solutions** → **Import** importieren
 3. Client ID und Secret der eigenen LinkedIn App eintragen
+4. Redirect URL des Connectors in der LinkedIn App eintragen
+
+> ⚠️ Der Beispiel-Flow `LinkedInPostDemo` postet beim Start öffentlich. Vorher Text und Artikel-Link ändern und **Lifecycle State** auf `DRAFT` stellen.
 
 ### Option B – Manuell aufbauen
 1. Neuen Custom Connector in einer Solution erstellen
@@ -37,7 +40,7 @@ Dieser Custom Connector ermöglicht das Erstellen von LinkedIn Posts direkt aus 
 ## Anleitung
 
 Die vollständige Schritt-für-Schritt-Anleitung gibt es hier:
-👉 [LinkedIn Custom Connector – Blogartikel](https://d-zurwerra.github.io/zurwerra/posts/linkedin-customconnector/)
+👉 [LinkedIn Custom Connector – Blogartikel](https://the-raccoon-way.de/posts/linkedin-customconnector/)
 
 ## Hinweise
 
