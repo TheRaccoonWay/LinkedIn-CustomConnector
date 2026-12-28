@@ -2,6 +2,8 @@
 
 Dieser Custom Connector ermöglicht das Erstellen von LinkedIn Posts direkt aus Power Automate heraus.
 
+Der C#-Code ist mit Unterstützung von Claude entstanden.
+
 ## Inhalt
 
 | Datei | Beschreibung |
